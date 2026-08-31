@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hacim360 - Yeni Nesil Akıllı Depo, Stok ve Hacim Yönetim Ekosistemi">
+    <title>Hacim360 | Akıllı Depo & Hacim Yönetim Paneli</title>
+    <link rel="stylesheet" href="css/style.css?v=3.2">
+    <link rel="stylesheet" href="css/auth.css?v=3.2">
+    <link rel="stylesheet" href="css/panel.css?v=3.2">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="panel-layout">
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="index.html" class="logo">
+                <img src="img/logo.jpg" alt="Hacim360 Logo" class="brand-logo-img">
+                <span class="logo-text">Hacim<span class="logo-accent">360</span></span>
+            </a>
+            <span class="version-badge">v3.0 PRO</span>
+        </div>
+
+        <nav class="sidebar-nav">
+            <p class="nav-section-title">Ana Modüller</p>
+            <button class="nav-item active" data-module="genel">
+                <span class="nav-icon">📊</span> Genel Bakış
+            </button>
+            <button class="nav-item" data-module="urunler">
+                <span class="nav-icon">📦</span> Ürün & Envanter
+                <span class="nav-badge" id="badgeProducts">0</span>
+            </button>
+            <button class="nav-item" data-module="barkod">
+                <span class="nav-icon">📱</span> Barkod & QR Terminali
+                <span class="nav-badge pulse">CANLI</span>
+            </button>
+            <button class="nav-item" data-module="stok">
+                <span class="nav-icon">🔄</span> Stok Hareketleri
+            </button>
+            <button class="nav-item" data-module="sevkiyat">
+                <span class="nav-icon">🚚</span> Lojistik & Sevkiyat
+                <span class="nav-badge orange" id="badgeShipments">0</span>
+            </button>
+
+            <p class="nav-section-title">Yönetim & Analitik</p>
+            <button class="nav-item" data-module="raporlar">
+                <span class="nav-icon">📑</span> Raporlar & Analitik
+            </button>
+            <button class="nav-item" data-module="ekip">
+                <span class="nav-icon">👥</span> Ekip & Yetkiler
+            </button>
+            <button class="nav-item" data-module="entegrasyon">
+                <span class="nav-icon">🔗</span> Pazaryeri & API
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <span class="user-avatar" id="sidebarAvatar">?</span>
+                <div class="sidebar-user-info">
+                    <span class="sidebar-user-name" id="sidebarUserName">—</span>
+                    <span class="sidebar-user-role" id="sidebarUserRole">Yönetici</span>
+                </div>
+            </div>
+            <button class="sidebar-logout" id="sidebarLogout" title="Oturumu Kapat">🚪 Çıkış</button>
+        </div>
+    </aside>
+
+    <!-- Mobil Karartma -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ============ ANA İÇERİK ============ -->
+    <div class="panel-main">
+
+        <!-- Üst Bar -->
+        <header class="panel-topbar">
+            <div class="topbar-left">
+                <button class="panel-burger" id="panelBurger" aria-label="Menü">☰</button>
+                <h1 class="panel-page-title" id="pageTitle">Genel Bakış</h1>
+            </div>
+
+            <div class="topbar-right">
+                <div class="quick-action-btns">
+                    <button class="btn-top-action" id="btnQuickScan" title="Barkod Okut">📱 Barkod Tara</button>
+                    <button class="btn-top-action pulse-btn" id="btnSimulateOrder" title="Pazaryeri Siparişi Simüle Et">⚡ Sipariş Simüle Et</button>
+                </div>
+                <div class="topbar-date" id="topbarDate"></div>
+                <div class="user-chip" id="topbarUserChip">
+                    <span class="user-avatar" id="topbarAvatar">?</span>
+                    <span class="user-name" id="topbarUserName">—</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="panel-content">
+
+            <!-- ============ 1. MODÜL: GENEL BAKIŞ ============ -->
+            <section class="module active" id="module-genel">
+                <!-- KPI Kartları -->
+                <div class="stats-row">
+                    <div class="stat-card">
+                        <div class="stat-card-icon blue">💰</div>
+                        <div>
+                            <span class="stat-card-value" id="statTotalValue">0 ₺</span>
+                            <span class="stat-card-label">Toplam Envanter Değeri</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-icon green">📦</div>
+                        <div>
+                            <span class="stat-card-value" id="statTotalStock">0</span>
+                            <span class="stat-card-label">Toplam Stok Adedi (<span id="statTotalProducts">0</span> Çeşit)</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-icon orange">⚠️</div>
+                        <div>
+                            <span class="stat-card-value" id="statCritical">0</span>
+                            <span class="stat-card-label">Kritik Stok Uyarısı</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-icon purple">🚚</div>
+                        <div>
+                            <span class="stat-card-value" id="statShipments">0</span>
+                            <span class="stat-card-label">Yoldaki / Aktif Sevkiyat</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hızlı İşlem Araç Çubuğu -->
+                <div class="quick-toolbar">
+                    <span class="quick-toolbar-title">⚡ Hızlı İşlemler:</span>
+                    <button class="btn btn-outline btn-sm" data-goto="barkod">📱 Barkod Terminali Aç</button>
+                    <button class="btn btn-primary btn-sm" id="btnQuickAddProduct">+ Yeni Ürün Tanımla</button>
+                    <button class="btn btn-outline btn-sm" id="btnQuickAddMovement">📥 Stok Girişi / Çıkışı</button>
+                    <button class="btn btn-outline btn-sm" id="btnQuickAddShipment">🚚 Sevkiyat Başlat</button>
+                </div>
+
+                <div class="panel-grid-2">
+                    <!-- Sol: Son Stok Hareketleri -->
+                    <div class="panel-card">
+                        <div class="panel-card-header">
+                            <h2 class="panel-card-title">Son Stok Hareketleri</h2>
+                            <button class="btn-link" data-goto="stok">Tümünü Gör →</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="panel-table">
+                                <thead>
+                                    <tr><th>Ürün</th><th>İşlem</th><th>Adet</th><th>Ref / Kullanıcı</th><th>Tarih</th></tr>
+                                </thead>
+                                <tbody id="recentMovementsBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Sağ: Kritik Stok & Sistem Günlüğü -->
+                    <div class="panel-card">
+                        <div class="panel-card-header">
+                            <h2 class="panel-card-title">⚠️ Kritik Stok Uyarıları</h2>
+                            <span class="badge warning" id="criticalBadgeCount">0 Ürün</span>
+                        </div>
+                        <div id="criticalStockList" class="critical-list"></div>
+
+                        <div class="panel-card-header mt-4">
+                            <h2 class="panel-card-title">🛡️ Canlı Sistem Denetim Akışı</h2>
+                            <button class="btn-link" data-goto="ekip">Tüm Loglar →</button>
+                        </div>
+                        <div id="quickAuditLogs" class="audit-mini-list"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ 2. MODÜL: ÜRÜN & ENVANTER ============ -->
+            <section class="module" id="module-urunler">
+                <div class="panel-card">
+                    <div class="panel-card-header flex-wrap gap-2">
+                        <div>
+                            <h2 class="panel-card-title">Envanter & Ürün Yönetimi</h2>
+                            <p class="panel-card-subtitle">Deponuzdaki tüm ürünleri filtreleyin, düzenleyin ve etiket yazdırın</p>
+                        </div>
+                        <div class="action-buttons-group">
+                            <button class="btn btn-outline btn-sm" id="btnExportCsv">📤 Excel (CSV) İndir</button>
+                            <button class="btn btn-outline btn-sm" id="btnOpenImportModal">📥 Excel İçe Aktar</button>
+                            <button class="btn btn-primary btn-sm" id="btnNewProduct">+ Yeni Ürün Ekle</button>
+                        </div>
+                    </div>
+
+                    <!-- Filtreleme Çubuğu -->
+                    <div class="filter-bar">
+                        <div class="filter-search">
+                            <input type="text" id="filterSearch" placeholder="🔍 Ürün adı, SKU, barkod veya raf konumu ara...">
+                        </div>
+                        <div class="filter-selects">
+                            <select id="filterCategory">
+                                <option value="Tümü">Tüm Kategoriler</option>
+                                <option value="Ambalaj">Ambalaj</option>
+                                <option value="Elektronik">Elektronik</option>
+                                <option value="Gıda">Gıda</option>
+                                <option value="Tekstil">Tekstil</option>
+                                <option value="Lojistik">Lojistik</option>
+                                <option value="İnşaat">İnşaat</option>
+                                <option value="Diğer">Diğer</option>
+                            </select>
+                            <select id="filterWarehouse">
+                                <option value="Tümü">Tüm Depolar</option>
+                                <option value="Ana Depo (Kadıköy)">Ana Depo (Kadıköy)</option>
+                                <option value="Gebze Lojistik">Gebze Lojistik</option>
+                                <option value="Esenyurt E-Ticaret">Esenyurt E-Ticaret</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="panel-table">
+                            <thead>
+                                <tr>
+                                    <th>Ürün Bilgisi</th>
+                                    <th>SKU / Barkod</th>
+                                    <th>Kategori</th>
+                                    <th>Depo & Raf</th>
+                                    <th>Mevcut Stok</th>
+                                    <th>Birim Fiyat</th>
+                                    <th>İşlemler</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ 3. MODÜL: BARKOD & QR TERMİNALİ ============ -->
+            <section class="module" id="module-barkod">
+                <div class="panel-grid-2">
+                    <!-- Sol: Terminal Ekranı -->
+                    <div class="panel-card terminal-card">
+                        <div class="panel-card-header">
+                            <div>
+                                <h2 class="panel-card-title">📱 Akıllı Barkod & QR Terminali</h2>
+                                <p class="panel-card-subtitle">Barkod okutarak veya el terminaliyle anında stok yönetin</p>
+                            </div>
+                            <button class="btn-sound-toggle" id="btnSoundToggle" title="Sesli Bildirim">🔊 Bip Sesi: Açık</button>
+                        </div>
+
+                        <!-- Lazer Tarama Görsel Simülatörü -->
+                        <div class="scanner-viewfinder">
+                            <div class="laser-line"></div>
+                            <div class="viewfinder-corner tl"></div>
+                            <div class="viewfinder-corner tr"></div>
+                            <div class="viewfinder-corner bl"></div>
+                            <div class="viewfinder-corner br"></div>
+                            <span class="scanner-text">📷 Lazer Okuyucu / Kamera Aktif</span>
+                        </div>
+
+                        <form id="barcodeTerminalForm" class="terminal-form">
+                            <div class="form-group">
+                                <label for="terminalInput">Barkod veya SKU Okutun / Yazın *</label>
+                                <div class="input-with-action">
+                                    <input type="text" id="terminalInput" placeholder="Örn: 868000100012 veya OMNI-0001" autofocus autocomplete="off">
+                                    <button type="button" class="btn btn-outline" id="btnRandomBarcode">🎲 Örnek Barkod</button>
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>İşlem Modu</label>
+                                    <div class="terminal-modes">
+                                        <label class="radio-chip">
+                                            <input type="radio" name="termAction" value="in" checked>
+                                            <span class="chip-label green">📥 Hızlı Stok Girişi</span>
+                                        </label>
+                                        <label class="radio-chip">
+                                            <input type="radio" name="termAction" value="out">
+                                            <span class="chip-label orange">📤 Hızlı Stok Çıkışı</span>
+                                        </label>
+                                        <label class="radio-chip">
+                                            <input type="radio" name="termAction" value="check">
+                                            <span class="chip-label blue">🔍 Bilgi Sorgula</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="form-group" style="max-width: 140px;">
+                                    <label for="termQty">İşlem Adedi</label>
+                                    <input type="number" id="termQty" min="1" value="1">
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-block btn-lg" id="btnExecuteScan">⚡ Okut ve İşle (Enter)</button>
+                        </form>
+                    </div>
+
+                    <!-- Sağ: Son Okutulan Ürün Sonuç Kartı -->
+                    <div class="panel-card">
+                        <div class="panel-card-header">
+                            <h2 class="panel-card-title">🔍 Okutulan Ürün Bilgisi</h2>
+                        </div>
+                        <div id="scannedProductResult" class="scanned-result-empty">
+                            <span class="empty-icon">🏷️</span>
+                            <p>Barkod veya SKU okutulduğunda ürün detayları ve stok durumu burada anlık güncellenir.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ 4. MODÜL: STOK HAREKETLERİ ============ -->
+            <section class="module" id="module-stok">
+                <div class="panel-card">
+                    <div class="panel-card-header flex-wrap gap-2">
+                        <div>
+                            <h2 class="panel-card-title">Stok Giriş / Çıkış ve Transfer Geçmişi</h2>
+                            <p class="panel-card-subtitle">Depo operasyonlarının tarihsel kayıtları ve referans kodları</p>
+                        </div>
+                        <div class="action-buttons-group">
+                            <button class="btn btn-primary btn-sm" id="btnNewMovement">+ Stok Hareketi Ekle</button>
+                        </div>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="panel-table">
+                            <thead>
+                                <tr>
+                                    <th>Ref / İrsaliye No</th>
+                                    <th>Ürün Bilgisi</th>
+                                    <th>İşlem Türü</th>
+                                    <th>Miktar</th>
+                                    <th>Açıklama / Depo</th>
+                                    <th>İşlemi Yapan</th>
+                                    <th>Tarih & Saat</th>
+                                </tr>
+                            </thead>
+                            <tbody id="movementsBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ 5. MODÜL: SEVKİYAT & KARGO ============ -->
+            <section class="module" id="module-sevkiyat">
+                <div class="panel-card">
+                    <div class="panel-card-header flex-wrap gap-2">
+                        <div>
+                            <h2 class="panel-card-title">Lojistik, Kargo & Sevkiyat Yönetimi</h2>
+                            <p class="panel-card-subtitle">Kargo aşamalarını canlı takip edin, sevk irsaliyesi oluşturun</p>
+                        </div>
+                        <button class="btn btn-primary btn-sm" id="btnNewShipment">+ Yeni Sevkiyat Oluştur</button>
+                    </div>
+
+                    <div class="table-wrap">
+                        <table class="panel-table">
+                            <thead>
+                                <tr>
+                                    <th>Takip No</th>
+                                    <th>Ürün & Adet</th>
+                                    <th>Kargo Şirketi & Rota</th>
+                                    <th>Kargo Durum Aşaması</th>
+                                    <th>Tarih</th>
+                                    <th>İşlemler</th>
+                                </tr>
+                            </thead>
+                            <tbody id="shipmentsBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ 6. MODÜL: RAPORLAR & ANALİTİK ============ -->
+            <section class="module" id="module-raporlar">
+                <div class="report-header-bar">
+                    <div>
+                        <h2 class="panel-card-title">📊 Depo Analitik & Performans Raporu</h2>
+                        <p class="panel-card-subtitle">Kategori dağılımı, ABC envanter matrisi ve finansal analiz</p>
+                    </div>
+                    <button class="btn btn-primary btn-sm" id="btnPrintReport">🖨️ Raporu Yazdır / PDF Al</button>
+                </div>
+
+                <div class="panel-grid-2">
+                    <div class="panel-card">
+                        <div class="panel-card-header">
+                            <h2 class="panel-card-title">📦 Kategori Bazlı Stok Dağılımı (Adet)</h2>
+                        </div>
+                        <div class="hbar-chart" id="categoryChart"></div>
+                    </div>
+
+                    <div class="panel-card">
+                        <div class="panel-card-header">
+                            <h2 class="panel-card-title">💎 En Yüksek Envanter Değerine Sahip Ürünler</h2>
+                        </div>
+                        <div class="hbar-chart" id="topProductsChart"></div>
+                    </div>
+                </div>
+
+                <div class="panel-card mt-4">
+                    <div class="panel-card-header">
+                        <h2 class="panel-card-title">📈 Finansal Envanter & Maliyet Özeti</h2>
+                    </div>
+                    <div class="report-summary" id="reportSummary"></div>
+                </div>
+            </section>
+
+            <!-- ============ 7. MODÜL: EKİP & YETKİLER ============ -->
+            <section class="module" id="module-ekip">
+                <div class="panel-grid-2">
+                    <!-- Sol: Personel Listesi -->
+                    <div class="panel-card">
+                        <div class="panel-card-header">
+                            <div>
+                                <h2 class="panel-card-title">👥 Ekip ve Rol Yönetimi</h2>
+                                <p class="panel-card-subtitle">Depo personeli, yöneticiler ve yetkilendirmeler</p>
+                            </div>
+                            <button class="btn btn-primary btn-sm" id="btnNewUser">+ Personel Ekle</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table class="panel-table">
+                                <thead>
+                                    <tr><th>Personel</th><th>E-posta</th><th>Rol</th><th>İşlem</th></tr>
+                                </thead>
+                                <tbody id="usersBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Sağ: Sistem Denetim Günlüğü (Audit Log) -->
+                    <div class="panel-card">
+                        <div class="panel-card-header">
+                            <div>
+                                <h2 class="panel-card-title">🛡️ Sistem Denetim Günlüğü (Audit Trail)</h2>
+                                <p class="panel-card-subtitle">Kim ne zaman hangi işlemi yaptı?</p>
+                            </div>
+                        </div>
+                        <div class="audit-log-list" id="auditLogsBody"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ============ 8. MODÜL: PAZARYERİ & ENTEGRASYONLAR ============ -->
+            <section class="module" id="module-entegrasyon">
+                <div class="panel-card">
+                    <div class="panel-card-header flex-wrap gap-2">
+                        <div>
+                            <h2 class="panel-card-title">🔗 E-Ticaret & Pazaryeri Entegrasyonları</h2>
+                            <p class="panel-card-subtitle">Trendyol, Hepsiburada, Shopify ve kargo entegrasyonlarını yönetin</p>
+                        </div>
+                        <button class="btn btn-primary btn-sm pulse-btn" id="btnSimulateOrderModule">⚡ Canlı Sipariş Simüle Et</button>
+                    </div>
+
+                    <div class="integrations-grid" id="integrationsGrid"></div>
+                </div>
+
+                <!-- API & Webhook Bilgileri -->
+                <div class="panel-card mt-4">
+                    <div class="panel-card-header">
+                        <h2 class="panel-card-title">🔑 Geliştirici API & Webhook Ayarları</h2>
+                    </div>
+                    <div class="api-info-box">
+                        <div class="api-key-row">
+                            <span class="api-label">Canlı API Anahtarınız:</span>
+                            <code class="api-code" id="liveApiKey">omni_live_sec_8849204910294810294</code>
+                            <button class="btn btn-outline btn-sm" onclick="navigator.clipboard.writeText('omni_live_sec_8849204910294810294'); alert('API anahtarı panoya kopyalandı!')">📋 Kopyala</button>
+                        </div>
+                        <p class="api-hint">💡 REST API servisimiz üzerinden doğrudan ERP ve muhasebe programlarınızı entegre edebilirsiniz.</p>
+                    </div>
+        </main>
+
+        <!-- ============ PANEL BİTİŞ & FOOTER ALANI ============ -->
+        <footer class="panel-footer">
+            <div class="panel-footer-left">
+                <span class="system-status-indicator">
+                    <span class="pulse-dot"></span>
+                    <span>Tüm Depo Servisleri Çevrimiçi</span>
+                </span>
+                <span class="footer-separator">•</span>
+                <span>© 2026 <strong>Hacim360</strong> — Akıllı Depo & Hacim Yönetim Ekosistemi</span>
+            </div>
+            <div class="panel-footer-right">
+                <span class="footer-version-tag">v3.0 PRO Kurumsal</span>
+                <span class="footer-separator">•</span>
+                <span>SQLite & Flask REST API</span>
+            </div>
+        </footer>
+
+    </div>
+</div>
+
+<!-- ==========================================
+     MODALLAR
+     ========================================== -->
+
+<!-- 1. MODAL: ÜRÜN EKLE / DÜZENLE -->
+<div class="modal-overlay" id="productModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 class="modal-title" id="productModalTitle">Yeni Ürün Ekle</h3>
+            <button class="modal-close" data-close="productModal">✕</button>
+        </div>
+        <form id="productForm" class="modal-form">
+            <input type="hidden" id="productId">
+            <div class="form-group">
+                <label for="pName">Ürün Adı *</label>
+                <input type="text" id="pName" placeholder="Örn: Endüstriyel Streç Film 50cm" required>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="pSku">SKU Kodu *</label>
+                    <input type="text" id="pSku" placeholder="Örn: OMNI-0012" required>
+                </div>
+                <div class="form-group">
+                    <label for="pBarcode">Barkod (EAN-13)</label>
+                    <input type="text" id="pBarcode" placeholder="Boş bırakılırsa otomatik üretilir">
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="pCategory">Kategori</label>
+                    <select id="pCategory">
+                        <option>Ambalaj</option>
+                        <option>Elektronik</option>
+                        <option>Gıda</option>
+                        <option>Tekstil</option>
+                        <option>Lojistik</option>
+                        <option>İnşaat</option>
+                        <option>Diğer</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="pWarehouse">Depo Konumu</label>
+                    <select id="pWarehouse">
+                        <option>Ana Depo (Kadıköy)</option>
+                        <option>Gebze Lojistik</option>
+                        <option>Esenyurt E-Ticaret</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="pShelf">Raf / Bölüm Kodu</label>
+                    <input type="text" id="pShelf" placeholder="Örn: A-02-14" value="A-01-01">
+                </div>
+                <div class="form-group">
+                    <label for="pStock">Başlangıç Stoğu *</label>
+                    <input type="number" id="pStock" min="0" value="0" required>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="pCritical">Kritik Stok Alarm Seviyesi</label>
+                    <input type="number" id="pCritical" min="0" value="10">
+                </div>
+                <div class="form-group">
+                    <label for="pPrice">Birim Satış Fiyatı (₺)</label>
+                    <input type="number" id="pPrice" min="0" step="0.01" value="0.00">
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-outline" data-close="productModal">İptal</button>
+                <button type="submit" class="btn btn-primary">Kaydet</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- 2. MODAL: STOK HAREKETİ -->
+<div class="modal-overlay" id="movementModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 class="modal-title">Stok Girişi / Çıkışı / Transferi</h3>
+            <button class="modal-close" data-close="movementModal">✕</button>
+        </div>
+        <form id="movementForm" class="modal-form">
+            <div class="form-group">
+                <label for="mProduct">İşlem Yapılacak Ürün *</label>
+                <select id="mProduct" required></select>
+            </div>
+            <div class="form-group">
+                <label>İşlem Türü *</label>
+                <div class="type-toggle">
+                    <label class="type-option">
+                        <input type="radio" name="mType" value="in" checked>
+                        <span class="type-btn in">📥 Depo Girişi</span>
+                    </label>
+                    <label class="type-option">
+                        <input type="radio" name="mType" value="out">
+                        <span class="type-btn out">📤 Depo Çıkışı</span>
+                    </label>
+                    <label class="type-option">
+                        <input type="radio" name="mType" value="transfer">
+                        <span class="type-btn transfer">🔄 Transfer</span>
+                    </label>
+                    <label class="type-option">
+                        <input type="radio" name="mType" value="return">
+                        <span class="type-btn return">↩️ İade Alımı</span>
+                    </label>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="mQuantity">İşlem Adedi *</label>
+                    <input type="number" id="mQuantity" min="1" value="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="mRef">Referans / İrsaliye No</label>
+                    <input type="text" id="mRef" placeholder="Örn: IRS-2026-99">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="mNote">Açıklama / Not</label>
+                <input type="text" id="mNote" placeholder="Örn: Tedarikçi partisi kabulü">
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-outline" data-close="movementModal">İptal</button>
+                <button type="submit" class="btn btn-primary">Kaydet</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- 3. MODAL: SEVKİYAT OLUŞTUR -->
+<div class="modal-overlay" id="shipmentModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 class="modal-title">🚚 Yeni Kargo & Sevkiyat Başlat</h3>
+            <button class="modal-close" data-close="shipmentModal">✕</button>
+        </div>
+        <form id="shipmentForm" class="modal-form">
+            <div class="form-group">
+                <label for="sProduct">Sevk Edilecek Ürün *</label>
+                <select id="sProduct" required></select>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="sQuantity">Sevk Adedi *</label>
+                    <input type="number" id="sQuantity" min="1" value="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="sCarrier">Kargo Firması</label>
+                    <select id="sCarrier">
+                        <option>Yurtiçi Kargo</option>
+                        <option>Aras Kargo</option>
+                        <option>MNG Kargo</option>
+                        <option>Trendyol Express</option>
+                        <option>DHL Express</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="sDestination">Teslimat Adresi / Alıcı Şehir *</label>
+                <input type="text" id="sDestination" placeholder="Örn: İstanbul, Kadıköy (Kozyatağı Lojistik)" required>
+            </div>
+            <div class="form-group">
+                <label for="sNotes">Kargo Notu</label>
+                <input type="text" id="sNotes" placeholder="Örn: Kırılabilir ürün, dikkatli taşıyınız">
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-outline" data-close="shipmentModal">İptal</button>
+                <button type="submit" class="btn btn-primary">Kargo Takip No Üret ve Başlat</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- 4. MODAL: PERSONEL EKLE / DÜZENLE -->
+<div class="modal-overlay" id="userModal">
+    <div class="modal" style="max-width: 500px;">
+        <div class="modal-header">
+            <h3 class="modal-title" id="userModalTitle">👥 Yeni Ekip Üyesi Ekle</h3>
+            <button class="modal-close" data-close="userModal">✕</button>
+        </div>
+        <form id="userForm" class="modal-form">
+            <input type="hidden" id="uId">
+            <div class="form-group">
+                <label for="uName">Personel Adı Soyadı *</label>
+                <input type="text" id="uName" placeholder="Örn: Serkan Yılmaz" required>
+            </div>
+            <div class="form-group">
+                <label for="uEmail">E-posta Adresi *</label>
+                <input type="email" id="uEmail" placeholder="ornek@hacim360.com" required>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="uRole">Yetki Rolü</label>
+                    <select id="uRole">
+                        <option value="Operatör">Operatör</option>
+                        <option value="Depo Müdürü">Depo Müdürü</option>
+                        <option value="Yönetici">Yönetici</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="uPassword" id="uPasswordLabel">Geçici Şifre *</label>
+                    <input type="password" id="uPassword" value="123456" placeholder="En az 6 karakter">
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-outline" data-close="userModal">İptal</button>
+                <button type="submit" class="btn btn-primary" id="btnUserSubmit">Personeli Kaydet</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- 5. MODAL: BARKOD ETİKETİ YAZDIRMA -->
+<div class="modal-overlay" id="barcodePrintModal">
+    <div class="modal" style="max-width: 440px;">
+        <div class="modal-header">
+            <h3 class="modal-title">🏷️ Ürün Barkod Etiketi</h3>
+            <button class="modal-close" data-close="barcodePrintModal">✕</button>
+        </div>
+        <div class="printable-tag" id="printableTagContainer">
+            <!-- Dinamik doldurulacak -->
+        </div>
+        <div class="modal-actions">
+            <button type="button" class="btn btn-outline" data-close="barcodePrintModal">Kapat</button>
+            <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ Yazdır (Print)</button>
+        </div>
+    </div>
+</div>
+
+<!-- 6. MODAL: SEVK İRSALİYESİ GÖRÜNTÜLE -->
+<div class="modal-overlay" id="dispatchNoteModal">
+    <div class="modal" style="max-width: 580px;">
+        <div class="modal-header">
+            <h3 class="modal-title">📄 Resmi Sevk İrsaliyesi Önizleme</h3>
+            <button class="modal-close" data-close="dispatchNoteModal">✕</button>
+        </div>
+        <div class="dispatch-receipt" id="dispatchReceiptContainer">
+            <!-- Dinamik doldurulacak -->
+        </div>
+        <div class="modal-actions">
+            <button type="button" class="btn btn-outline" data-close="dispatchNoteModal">Kapat</button>
+            <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ İrsaliye Yazdır</button>
+        </div>
+    </div>
+</div>
+
+<!-- 7. MODAL: EXCEL / CSV İÇE AKTAR -->
+<div class="modal-overlay" id="importModal">
+    <div class="modal" style="max-width: 640px;">
+        <div class="modal-header">
+            <h3 class="modal-title">📥 Toplu Ürün İçe Aktarma (Excel / CSV)</h3>
+            <button class="modal-close" data-close="importModal">✕</button>
+        </div>
+        <div class="modal-form">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.75rem; flex-wrap:wrap; gap:0.5rem;">
+                <p class="import-help" style="margin:0; font-size:0.85rem;">Bilgisayarınızdaki <code>.csv</code> veya <code>.json</code> dosyasını seçin.</p>
+                <a href="/api/products/export" class="btn btn-outline btn-sm" style="font-size:0.78rem; text-decoration:none; display:inline-flex; align-items:center; gap:0.3rem;">📄 Örnek Şablon İndir</a>
+            </div>
+
+            <div class="dropzone" id="csvDropzone">
+                <span class="dropzone-icon">📁</span>
+                <p style="margin:0.25rem 0; font-weight:700; color:#1e293b; font-size:0.95rem;">CSV / Excel dosyanızı buraya sürükleyin</p>
+                <span style="font-size:0.8rem; color:#64748b; display:block; margin-bottom:0.5rem;">veya dosya seçmek için tıklayın (.csv, .json, .txt)</span>
+                <input type="file" id="csvFileInput" accept=".csv, .txt, .json, text/csv, application/json">
+            </div>
+
+            <div id="importPreview" class="import-preview-box"></div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn btn-outline" data-close="importModal">İptal</button>
+                <button type="button" class="btn btn-primary" id="btnConfirmImport" disabled>🚀 Ürünleri Depoya Yükle</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/auth.js?v=3.2"></script>
+<script src="js/panel.js?v=3.2"></script>
+</body>
+</html>

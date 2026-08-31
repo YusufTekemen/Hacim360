@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hacim360 - Yeni Nesil Akıllı Depo, Hacim & Lojistik Yönetim Ekosistemi. Gerçek zamanlı 360° stok takibi, barkod terminali, pazaryeri entegrasyonları.">
+    <title>Hacim360 | Akıllı Depo & Hacim Yönetim Sistemi</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navigasyon -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <img src="img/logo.jpg" alt="Hacim360 Logo" class="brand-logo-img">
+                <span class="logo-text">Hacim<span class="logo-accent">360</span></span>
+            </a>
+            <nav class="nav-menu" id="navMenu">
+                <a href="#anasayfa" class="nav-link">Ana Sayfa</a>
+                <a href="#ozellikler" class="nav-link">Özellikler</a>
+                <a href="#nasil-calisir" class="nav-link">Nasıl Çalışır?</a>
+                <a href="#fiyatlar" class="nav-link">Fiyatlar</a>
+                <a href="#iletisim" class="nav-link">İletişim</a>
+            </nav>
+            <div class="nav-actions" id="navActions">
+                <a href="giris.html" class="btn btn-ghost">Giriş Yap</a>
+                <a href="kayit.html" class="btn btn-primary">Ücretsiz Dene</a>
+                <button class="hamburger" id="hamburger" aria-label="Menü">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Bölümü -->
+    <section class="hero" id="anasayfa">
+        <div class="hero-bg">
+            <div class="hero-shape shape-1"></div>
+            <div class="hero-shape shape-2"></div>
+            <div class="hero-shape shape-3"></div>
+        </div>
+        <div class="container hero-container">
+            <div class="hero-content">
+                <span class="hero-badge">✨ 360° Akıllı Depo & Hacim Yönetim Ekosistemi</span>
+                <h1 class="hero-title">
+                    Deponuzu <span class="gradient-text">360 derece akıllı</span> yönetin
+                </h1>
+                <p class="hero-description">
+                    Hacim360; barkod okutmadan pazaryeri siparişlerine, sevkiyat takibinden çoklu depo alan optimizasyonuna kadar tüm operasyonlarınızı tek platformda birleştirir.
+                </p>
+                <div class="hero-buttons">
+                    <a href="kayit.html" class="btn btn-primary btn-lg">Ücretsiz Başlayın →</a>
+                    <a href="giris.html" class="btn btn-outline btn-lg">▶ Canlı Demo Girişi</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <span class="stat-number" data-target="2500">0</span>+
+                        <span class="stat-label">Aktif Depo</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="stat-number" data-target="98">0</span>%
+                        <span class="stat-label">Müşteri Memnuniyeti</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="stat-number" data-target="45">0</span>%
+                        <span class="stat-label">Verimlilik Artışı</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="dashboard-card">
+                    <div class="dashboard-header">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                        <span class="dashboard-title">Hacim360 Terminal Pro</span>
+                    </div>
+                    <div class="dashboard-body">
+                        <div class="dashboard-row">
+                            <div class="mini-card">
+                                <span class="mini-card-icon">📈</span>
+                                <div>
+                                    <span class="mini-card-value">12.480</span>
+                                    <span class="mini-card-label">Toplam Ürün</span>
+                                </div>
+                            </div>
+                            <div class="mini-card">
+                                <span class="mini-card-icon">🚚</span>
+                                <div>
+                                    <span class="mini-card-value">326</span>
+                                    <span class="mini-card-label">Sevkiyat</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chart">
+                            <div class="chart-bar" style="--h: 40%"></div>
+                            <div class="chart-bar" style="--h: 65%"></div>
+                            <div class="chart-bar" style="--h: 50%"></div>
+                            <div class="chart-bar" style="--h: 80%"></div>
+                            <div class="chart-bar" style="--h: 60%"></div>
+                            <div class="chart-bar" style="--h: 95%"></div>
+                            <div class="chart-bar" style="--h: 70%"></div>
+                        </div>
+                        <div class="stock-list">
+                            <div class="stock-item">
+                                <span class="stock-name">📦 Koli A-12</span>
+                                <span class="stock-status ok">Stokta: 240</span>
+                            </div>
+                            <div class="stock-item">
+                                <span class="stock-name">📦 Palet B-07</span>
+                                <span class="stock-status warning">Kritik: 12</span>
+                            </div>
+                            <div class="stock-item">
+                                <span class="stock-name">📦 Raf C-03</span>
+                                <span class="stock-status ok">Stokta: 1.150</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Güven Bölümü -->
+    <section class="trust">
+        <div class="container">
+            <p class="trust-title">Dünyanın dört bir yanındaki lider şirketler VolDep kullanıyor</p>
+            <div class="trust-logos">
+                <span class="trust-logo">LOGO</span>
+                <span class="trust-logo">KOBİ</span>
+                <span class="trust-logo">LOJİSTİK</span>
+                <span class="trust-logo">E-TİCARET</span>
+                <span class="trust-logo">ÜRETİM</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Özellikler -->
+    <section class="features" id="ozellikler">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Özellikler</span>
+                <h2 class="section-title">Deponuz için ihtiyacınız olan <span class="gradient-text">her şey</span></h2>
+                <p class="section-description">
+                    VolDep, modern depo yönetiminin tüm ihtiyaçlarını karşılayan kapsamlı özellikler sunar.
+                </p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">Gerçek Zamanlı Stok Takibi</h3>
+                    <p class="feature-description">
+                        Tüm ürünlerinizin anlık konumunu ve miktarını görün.
+                        Stok hareketleri saniye saniye güncellenir.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3 class="feature-title">Barkod & QR Okutma</h3>
+                    <p class="feature-description">
+                        Mobil cihazlarınızla barkod okutarak ürün giriş-çıkışını
+                        saniyeler içinde tamamlayın.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔔</div>
+                    <h3 class="feature-title">Akıllı Stok Uyarıları</h3>
+                    <p class="feature-description">
+                        Kritik stok seviyesine ulaşan ürünler için otomatik
+                        bildirim alın, stoksuz kalmayın.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📑</div>
+                    <h3 class="feature-title">Detaylı Raporlama</h3>
+                    <p class="feature-description">
+                        Satış, giriş-çıkış ve performans raporlarını tek tıkla
+                        oluşturun, Excel ve PDF olarak indirin.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3 class="feature-title">Çoklu Kullanıcı Yönetimi</h3>
+                    <p class="feature-description">
+                        Personelinize rol bazlı yetkiler atayın, kim ne yapmış
+                        tüm işlemleri kayıt altında tutun.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔗</div>
+                    <h3 class="feature-title">Entegrasyon Desteği</h3>
+                    <p class="feature-description">
+                        E-ticaret platformları, muhasebe yazılımları ve kargo
+                        firmalarıyla sorunsuz entegre çalışın.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nasıl Çalışır -->
+    <section class="how-it-works" id="nasil-calisir">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Nasıl Çalışır?</span>
+                <h2 class="section-title">3 adımda <span class="gradient-text">başlayın</span></h2>
+                <p class="section-description">
+                    VolDep'e geçmek çok kolay. Karmaşık kurulumlar yok, hemen kullanmaya başlayın.
+                </p>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-icon">📝</div>
+                    <h3 class="step-title">Kayıt Olun</h3>
+                    <p class="step-description">
+                        2 dakikada hesabınızı oluşturun, kredi kartı gerekmez.
+                    </p>
+                </div>
+                <div class="step-connector">→</div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-icon">📥</div>
+                    <h3 class="step-title">Ürünlerinizi Yükleyin</h3>
+                    <p class="step-description">
+                        Excel ile toplu yükleme veya barkod okutarak ürünlerinizi tanımlayın.
+                    </p>
+                </div>
+                <div class="step-connector">→</div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-icon">🚀</div>
+                    <h3 class="step-title">Yönetmeye Başlayın</h3>
+                    <p class="step-description">
+                        Panonuzdan tüm depo operasyonlarınızı takip edin ve kontrol edin.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- İstatistikler -->
+    <section class="stats">
+        <div class="container stats-container">
+            <div class="stat-box">
+                <span class="stat-big" data-target="2500">0</span><span class="stat-plus">+</span>
+                <p class="stat-text">Aktif Depo</p>
+            </div>
+            <div class="stat-box">
+                <span class="stat-big" data-target="120">0</span><span class="stat-plus">M+</span>
+                <p class="stat-text">Takip Edilen Ürün</p>
+            </div>
+            <div class="stat-box">
+                <span class="stat-big" data-target="99">0</span><span class="stat-plus">%</span>
+                <p class="stat-text">Çalışma Süresi (Uptime)</p>
+            </div>
+            <div class="stat-box">
+                <span class="stat-big" data-target="24">0</span><span class="stat-plus">/7</span>
+                <p class="stat-text">Teknik Destek</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fiyatlar -->
+    <section class="pricing" id="fiyatlar">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Fiyatlar</span>
+                <h2 class="section-title">İşletmenize uygun <span class="gradient-text">planı seçin</span></h2>
+                <p class="section-description">
+                    Gizli ücret yok, istediğiniz zaman iptal edin. Tüm planlar 14 gün ücretsiz deneme içerir.
+                </p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3 class="plan-name">Başlangıç</h3>
+                    <p class="plan-desc">Küçük işletmeler için ideal</p>
+                    <div class="plan-price">
+                        <span class="price">₺499</span>
+                        <span class="period">/ay</span>
+                    </div>
+                    <ul class="plan-features">
+                        <li>✓ 1 depo</li>
+                        <li>✓ 2 kullanıcı</li>
+                        <li>✓ 1.000 ürün takibi</li>
+                        <li>✓ Temel raporlar</li>
+                        <li>✓ E-posta desteği</li>
+                    </ul>
+                    <a href="#iletisim" class="btn btn-outline btn-block">Planı Seç</a>
+                </div>
+                <div class="pricing-card featured">
+                    <span class="popular-badge">⭐ En Popüler</span>
+                    <h3 class="plan-name">Profesyonel</h3>
+                    <p class="plan-desc">Büyüyen işletmeler için</p>
+                    <div class="plan-price">
+                        <span class="price">₺1.299</span>
+                        <span class="period">/ay</span>
+                    </div>
+                    <ul class="plan-features">
+                        <li>✓ 5 depo</li>
+                        <li>✓ 15 kullanıcı</li>
+                        <li>✓ Sınırsız ürün takibi</li>
+                        <li>✓ Gelişmiş raporlar & analiz</li>
+                        <li>✓ Barkod okutma (mobil)</li>
+                        <li>✓ E-ticaret entegrasyonu</li>
+                        <li>✓ Öncelikli destek</li>
+                    </ul>
+                    <a href="#iletisim" class="btn btn-primary btn-block">Planı Seç</a>
+                </div>
+                <div class="pricing-card">
+                    <h3 class="plan-name">Kurumsal</h3>
+                    <p class="plan-desc">Büyük ölçekli operasyonlar</p>
+                    <div class="plan-price">
+                        <span class="price">Özel</span>
+                        <span class="period">teklif</span>
+                    </div>
+                    <ul class="plan-features">
+                        <li>✓ Sınırsız depo & kullanıcı</li>
+                        <li>✓ Özel entegrasyonlar</li>
+                        <li>✓ API erişimi</li>
+                        <li>✓ Özel eğitim & danışmanlık</li>
+                        <li>✓ 7/24 VIP destek</li>
+                        <li>✓ Yerinde kurulum</li>
+                    </ul>
+                    <a href="#iletisim" class="btn btn-outline btn-block">Bize Ulaşın</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Yorumlar -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Referanslar</span>
+                <h2 class="section-title">Müşterilerimiz <span class="gradient-text">ne diyor?</span></h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">
+                        "VolDep'e geçtikten sonra stok hatalarımız %90 azaldı.
+                        Barkod okutma özelliği depo ekibimizin işini inanılmaz kolaylaştırdı."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MK</div>
+                        <div>
+                            <span class="author-name">Mehmet Kaya</span>
+                            <span class="author-role">Lojistik Müdürü, Kaya Ticaret</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">
+                        "Daha önce 3 farklı sistem denedik, hiçbiri VolDep kadar kolay ve
+                        kapsamlı değildi. Destek ekibi her sorumuzda anında yardımcı oluyor."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AD</div>
+                        <div>
+                            <span class="author-name">Ayşe Demir</span>
+                            <span class="author-role">Operasyon Direktörü, Demir E-Ticaret</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">
+                        "Raporlama özelliği sayesinde yönetim kuruluna sunum yapmak artık
+                        çok kolay. Yatırımımız ilk ayda kendini amorti etti."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SY</div>
+                        <div>
+                            <span class="author-name">Selim Yılmaz</span>
+                            <span class="author-role">Genel Müdür, Yılmaz Üretim A.Ş.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-box">
+                <h2 class="cta-title">Depo yönetiminizi bugün dönüştürün</h2>
+                <p class="cta-description">
+                    14 gün ücretsiz deneyin. Kredi kartı gerekmez, kurulum 2 dakika sürer.
+                </p>
+                    <a href="kayit.html" class="btn btn-white btn-lg">Ücretsiz Denemeyi Başlat →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- İletişim -->
+    <section class="contact" id="iletisim">
+        <div class="container contact-container">
+            <div class="contact-info">
+                <span class="section-badge">İletişim</span>
+                <h2 class="section-title">Sorularınız mı var?</h2>
+                <p class="contact-description">
+                    Ekibimiz size yardımcı olmaktan memnuniyet duyar.
+                    Formu doldurun, en kısa sürede dönüş yapalım.
+                </p>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <span class="contact-icon">📧</span>
+                        <span>info@voldep.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📞</span>
+                        <span>+90 (212) 555 00 00</span>
+                    </div>
+                    <div class="contact-item">
+                        <span class="contact-icon">📍</span>
+                        <span>İstanbul, Türkiye</span>
+                    </div>
+                </div>
+            </div>
+            <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <label for="name">Ad Soyad</label>
+                    <input type="text" id="name" name="name" placeholder="Adınız Soyadınız" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">E-posta</label>
+                    <input type="email" id="email" name="email" placeholder="ornek@sirket.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="company">Şirket Adı</label>
+                    <input type="text" id="company" name="company" placeholder="Şirketinizin adı">
+                </div>
+                <div class="form-group">
+                    <label for="message">Mesajınız</label>
+                    <textarea id="message" name="message" rows="4" placeholder="Bize nasıl yardımcı olabiliriz?" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Mesaj Gönder</button>
+                <p class="form-success" id="formSuccess">✅ Mesajınız alındı! En kısa sürede size dönüş yapacağız.</p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <img src="img/logo.jpg" alt="Hacim360 Logo" class="brand-logo-img">
+                        <span class="logo-text">Hacim<span class="logo-accent">360</span></span>
+                    </a>
+                    <p class="footer-desc">
+                        Modern işletmeler için 360° akıllı depo, hacim ve lojistik yönetim sistemi.
+                        Stok takibinden sevkiyata, pazaryeri entegrasyonlarından barkod terminaline her şey tek ekranda.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" aria-label="Twitter">𝕏</a>
+                        <a href="#" aria-label="LinkedIn">in</a>
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="YouTube">▶</a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Ürün</h4>
+                    <a href="#ozellikler">Özellikler</a>
+                    <a href="#fiyatlar">Fiyatlar</a>
+                    <a href="#">Pazaryeri Entegrasyonları</a>
+                    <a href="#">Barkod Terminali</a>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Şirket</h4>
+                    <a href="#">Hakkımızda</a>
+                    <a href="#">Kariyer</a>
+                    <a href="#">Blog</a>
+                    <a href="#iletisim">İletişim</a>
+                </div>
+                <div class="footer-col">
+                    <h4 class="footer-title">Destek</h4>
+                    <a href="#">Yardım Merkezi</a>
+                    <a href="#">REST API Dokümantasyonu</a>
+                    <a href="#">Gizlilik Politikası</a>
+                    <a href="#">Kullanım Şartları</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Hacim360 Technologies. Tüm hakları saklıdır.</p>
+                <p>🇹🇷 Türkiye'de gururla geliştirildi</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hacim360'a ücretsiz kayıt olun. 14 gün deneyin, kredi kartı gerekmez.">
+    <title>Kayıt Ol | Hacim360</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="auth-page">
+        <div class="auth-wrapper">
+
+            <a href="index.html" class="auth-back">← Ana sayfaya dön</a>
+
+            <div class="auth-card">
+                <div class="auth-logo">
+                    <a href="index.html" class="logo">
+                        <img src="img/logo.jpg" alt="Hacim360 Logo" class="brand-logo-img">
+                        <span class="logo-text">Hacim<span class="logo-accent">360</span></span>
+                    </a>
+                </div>
+
+                <h1 class="auth-title">Hesap oluşturun 🚀</h1>
+                <p class="auth-subtitle">14 gün ücretsiz deneyin. Kredi kartı gerekmez.</p>
+
+                <!-- Uyarı kutusu -->
+                <div class="auth-alert" id="registerAlert"></div>
+
+                <form class="auth-form" id="registerForm" novalidate>
+                    <div class="form-group">
+                        <label for="name">Ad Soyad</label>
+                        <div class="input-wrapper">
+                            <input type="text" id="name" name="name" placeholder="Adınız Soyadınız" autocomplete="name" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">E-posta Adresi</label>
+                        <div class="input-wrapper">
+                            <input type="email" id="email" name="email" placeholder="ornek@sirket.com" autocomplete="email" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Şifre</label>
+                        <div class="input-wrapper">
+                            <input type="password" id="password" name="password" placeholder="En az 6 karakter" autocomplete="new-password" required>
+                            <button type="button" class="toggle-password" id="togglePassword" aria-label="Şifreyi göster/gizle">👁</button>
+                        </div>
+                        <!-- Şifre gücü göstergesi -->
+                        <div class="strength-meter">
+                            <div class="strength-bars">
+                                <div class="strength-bar"></div>
+                                <div class="strength-bar"></div>
+                                <div class="strength-bar"></div>
+                            </div>
+                            <span id="strengthText"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password2">Şifre Tekrar</label>
+                        <div class="input-wrapper">
+                            <input type="password" id="password2" name="password2" placeholder="Şifrenizi tekrar girin" autocomplete="new-password" required>
+                            <button type="button" class="toggle-password" id="togglePassword2" aria-label="Şifreyi göster/gizle">👁</button>
+                        </div>
+                    </div>
+
+                    <label class="terms-row">
+                        <input type="checkbox" id="terms" name="terms">
+                        <span><a href="#">Kullanım şartlarını</a> ve <a href="#">gizlilik politikasını</a> okudum, kabul ediyorum.</span>
+                    </label>
+
+                    <button type="submit" class="auth-btn">Hesap Oluştur →</button>
+                </form>
+
+                <div class="auth-footer">
+                    Zaten hesabınız var mı? <a href="giris.html">Giriş yapın</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>
